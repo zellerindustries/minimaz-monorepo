@@ -49,10 +49,10 @@ describe('initGit provider branches', () => {
         vi.unstubAllEnvs()
     })
 
-    it('falls back to an interactive prompt when no provider is given', async () => {
-        await initGit('my-project', targetDir)
+    it('never prompts; an empty provider is treated as local', async () => {
+        await initGit('my-project', targetDir, '')
 
-        expect(askQuestion).toHaveBeenCalledOnce()
+        expect(askQuestion).not.toHaveBeenCalled()
         expect(executeCommand).toHaveBeenCalledWith('git', ['init'], targetDir)
     })
 
