@@ -1,5 +1,12 @@
 # @minimaz/sitekit
 
+## 0.2.2
+
+### Patch Changes
+
+- Updated dependencies [[`a4cee9c`](https://github.com/zellerindustries/minimaz-monorepo/commit/a4cee9c9245cc547540f4deb9968a025b3cc0e93), [`28daf20`](https://github.com/zellerindustries/minimaz-monorepo/commit/28daf20666b7374c0c5b329746506c0b169905e9)]:
+    - @minimaz/cli@0.6.0
+
 ## 0.2.1
 
 ### Patch Changes
