@@ -47,7 +47,31 @@ describe('init prompts', () => {
         expect(await pathExists(path.join(targetDir, '.gitignore'))).toBe(true)
     })
 
-    it('skips npm and git when both prompts are answered "n"', async () => {
+    it('asks every question before running any step', async () => {
+        vi.mocked(askQuestion)
+            .mockResolvedValueOnce('y')
+            .mockResolvedValueOnce('y')
+            .mockResolvedValueOnce('local')
+
+        await init('my-project', { template: 'simple' }, targetDir, templatesDir)
+
+        expect(askQuestion).toHaveBeenCalledTimes(3)
+        const lastQuestion = Math.max(...vi.mocked(askQuestion).mock.invocationCallOrder)
+        const firstStep = Math.min(...vi.mocked(executeCommand).mock.invocationCallOrder)
+        expect(lastQuestion).toBeLessThan(firstStep)
+    })
+
+    it('does not touch the disk when the target already exists', async () => {
+        await mkdir(targetDir)
+
+        await expect(
+            init('my-project', { template: 'simple' }, targetDir, templatesDir),
+        ).rejects.toBeInstanceOf(KnownError)
+
+        expect(askQuestion).not.toHaveBeenCalled()
+    })
+
+    it('skips npm and git, and the provider question, when both prompts are answered "n"', async () => {
         vi.mocked(askQuestion).mockResolvedValue('n')
 
         await init('my-project', { template: 'simple' }, targetDir, templatesDir)
