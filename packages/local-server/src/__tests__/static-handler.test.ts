@@ -128,7 +128,7 @@ describe('resolveRequest', () => {
             .mockResolvedValueOnce({
                 isDirectory: () => true,
                 isFile: () => false,
-            } as Stats)
+            } as unknown as Stats)
             .mockRejectedValueOnce(eacces)
 
         const result = await resolveRequest(dir, '/empty-dir', allOff)
@@ -140,7 +140,7 @@ describe('resolveRequest', () => {
         vi.mocked(stat).mockResolvedValueOnce({
             isDirectory: () => false,
             isFile: () => false,
-        } as Stats)
+        } as unknown as Stats)
 
         const result = await resolveRequest(dir, '/assets/site.css', allOff)
 
