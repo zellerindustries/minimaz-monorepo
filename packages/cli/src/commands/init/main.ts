@@ -2,7 +2,7 @@ import type { BuildConfig } from '@minimaz/config'
 import { copy, join, outputFile, pathExists } from '@minimaz/core'
 import { KnownError, log } from '@minimaz/logger'
 import { getTemplatePath } from '@minimaz/templates'
-import { askYesNo } from '../prompts.js'
+import { askInitAnswers } from './answers.js'
 import { initGit, initNpm } from './core.js'
 import type { InitCommandOptions } from './types.js'
 
@@ -46,6 +46,9 @@ export async function init(
 
     const templateDir = await getTemplatePath(templatesDir, options.template)
 
+    // Ask everything first so the steps below run without further prompts.
+    const answers = await askInitAnswers(options)
+
     log.debug(`Copying template from "${templateDir}" to "${targetDir}"`)
     await copy(templateDir, targetDir)
 
@@ -56,14 +59,12 @@ export async function init(
     }
 
     try {
-        const useNpm = options.npm ?? (await askYesNo('Init NPM? [Y/n]:', 'y'))
-        if (useNpm) {
+        if (answers.useNpm) {
             await initNpm(targetDir, projectName)
         }
 
-        const useGit = options.git ?? (await askYesNo('Init Git repository? [Y/n]:', 'y'))
-        if (useGit) {
-            await initGit(projectName, targetDir, options.gitprovider)
+        if (answers.useGit && answers.gitProvider !== undefined) {
+            await initGit(projectName, targetDir, answers.gitProvider)
         }
     } catch (error: unknown) {
         const reason = error instanceof Error ? error.message : String(error)

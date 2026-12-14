@@ -1,6 +1,6 @@
 import { join, outputFile } from '@minimaz/core'
 import { log } from '@minimaz/logger'
-import { askQuestion, executeCommand } from '../../cli/core.js'
+import { executeCommand } from '../../cli/core.js'
 import { createPkgTemplate, gitignoreTemplate } from './constants.js'
 
 /**
@@ -94,20 +94,14 @@ async function linkRemoteRepo(
  *
  * @param {string} projectName - Project name (used as the remote repo name)
  * @param {string} targetDir - Directory to initialize Git in
- * @param {string} [provider] - "local" | "github" | "gitlab" | a remote URL; asked interactively if omitted
+ * @param {string} provider - "local" | "github" | "gitlab" | a remote URL (already asked by `askInitAnswers`)
  */
 export async function initGit(
     projectName: string,
     targetDir: string,
-    provider?: string,
+    provider: string,
 ): Promise<void> {
-    const resolvedProvider = (
-        provider ??
-        (await askQuestion(
-            'Select a provider or paste a url to connect your existing repo (cli tools needed) [LOCAL/github/gitlab]:',
-            'local',
-        ))
-    ).trim()
+    const resolvedProvider = provider.trim()
 
     log.info('Initializing Git repository')
     await executeCommand('git', ['init'], targetDir)

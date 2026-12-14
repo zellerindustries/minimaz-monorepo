@@ -3,6 +3,13 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { configDefaults, coverageConfigDefaults, defineConfig } from 'vitest/config'
 
+// A git hook (the husky pre-push `npm run verify`) exports GIT_DIR and friends, which make the real
+// `git init` in the init tests write to the pushing repo instead of the temp dir. Workers inherit
+// this process's environment, so clearing the variables here covers every test.
+for (const name of ['GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'GIT_PREFIX']) {
+    Reflect.deleteProperty(process.env, name)
+}
+
 // 1. Group names to scan for package directories; each entry that doesn't exist is skipped.
 const workspaceDirs = ['packages/*', 'toolkits/*']
 
