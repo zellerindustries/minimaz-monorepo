@@ -1,5 +1,5 @@
 import { createInterface } from 'node:readline'
-import spawn from 'cross-spawn'
+import { spawn } from 'cross-spawn'
 import type { ChildProcess } from 'node:child_process'
 import { log } from '@minimaz/logger'
 import type { Args } from './types.js'
