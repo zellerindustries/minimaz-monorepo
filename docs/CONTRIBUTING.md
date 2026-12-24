@@ -4,9 +4,9 @@ Thanks for your interest in contributing to `minimaz-monorepo`.
 
 ## Before you start
 
-Check [`.claude/status.md`](../.claude/status.md) and [`.claude/migration.md`](../.claude/migration.md)
-first — they track exactly what's implemented, what's in progress, and what's
-only planned. If you're picking up something described as "planned" or "not
+Check [`.claude/status.md`](../.claude/status.md) and [`.claude/roadmap.md`](../.claude/roadmap.md)
+first — they track what's implemented and what's
+still open. If you're picking up something described as "planned" or "not
 started," it may not have a design yet; open an issue to discuss the approach
 before sending a large PR.
 
@@ -83,8 +83,8 @@ npm test
 every workspace, then `scripts/verify-packages.mjs` (every tarball has LICENSE and `dist/`, and no sources or tests).
 
 Keep PRs focused on one package or one concern where possible. If your change
-affects `.claude/status.md`'s "working today" / "in progress" / "planned"
-categorization for any package, update that file in the same PR.
+affects what a package does today, update
+`.claude/status.md` in the same PR.
 
 ## Releasing
 

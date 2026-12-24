@@ -5,14 +5,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Repository Overview
 
 `minimaz-monorepo` is an npm-workspace-based rewrite of `minimaz-cli` (retired / not present in this workspace) into
-modular, independently-versioned `@minimaz/*` packages. It is **not yet a replacement** for `minimaz-cli` — that
-remains the stable, published tool. Requires Node.js >=24, npm >=11.
+modular, independently-versioned `@minimaz/*` packages. `minimaz-cli` is deprecated on npm. Requires Node.js >=24, npm >=11.
 
-**`.claude/status.md`** is the living source of truth for what's actually working vs. in-progress vs. only
-planned, per package — read it before assuming a feature exists. **`.claude/migration.md`** has the detailed
-per-command/per-utility porting checklist against `minimaz-cli`. Both drift less than this file, so defer to them
-on anything about current implementation state. (They live under `.claude/`, not `docs/`, because they're
-internal working ledgers, not published/user-facing documentation.)
+**`.claude/status.md`** is the living source of truth for what works today, per package — read it before assuming a
+feature exists. **`.claude/roadmap.md`** lists the open work. Both drift less than this file, so defer to them on
+anything about current implementation state. (They live under `.claude/`, not `docs/`, because they're internal
+working ledgers, not published/user-facing documentation.)
 
 ## Commands
 
@@ -59,7 +57,7 @@ from the root. (A path filter like `packages/css` doesn't work there: Vitest res
 cwd, matches nothing, and `passWithNoTests` turns that into a silent pass.)
 
 Before opening a PR, run `npm run verify` (validate, build, test — same as CI). If a change affects a
-package's "working today / in progress / planned" status, update `.claude/status.md` in the same PR.
+package works today, update `.claude/status.md` in the same PR; if it closes a roadmap item, delete that item.
 
 Git hooks are wired via husky + lint-staged (`prepare: husky`) — formatting/lint-fix on staged files happens
 automatically on commit, no need to format manually. The pre-push hook runs `npm run verify`; `npm run release` first runs `verify:release` (adds `changeset status --since=main` and a `npm pack --dry-run` of every workspace),
@@ -79,8 +77,8 @@ npm run version    # changeset version + relock (applied by the release workflow
 npm run release    # build + changeset publish (applied by the release workflow, not run manually)
 ```
 
-`.github/workflows/ci.yml` runs `validate`, `build`, then `test` on every push to `main` and every pull request, from a fresh `npm ci` (one sequential job — see `.claude/status.md`'s
-"Known cleanup opportunities" for why it isn't split). `.github/workflows/release.yml` runs on every push to
+`.github/workflows/ci.yml` runs `validate`, `build`, then `test` on every push to `main` and every pull request, from a fresh `npm ci` (one sequential job; splitting it is a
+cleanup in `.claude/roadmap.md`). `.github/workflows/release.yml` runs on every push to
 `main`: `changesets/action` either opens/updates a "Version Packages" PR (from pending `.changeset/*.md` files)
 or, once that PR is merged, publishes the bumped packages to npm. This is the only publish path — don't add a
 separate `npm publish` workflow alongside it. `.github/workflows/wiki.yml` then syncs `docs/` to the GitHub wiki (`scripts/wiki-sync.mjs`) after a Release run. A PR that changes a package's public behavior should include a changeset (`npm run changeset`), not

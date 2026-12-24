@@ -12,8 +12,8 @@
 - [ ] `npm run build` passes
 - [ ] `npm test` passes
 - [ ] A changeset (`.changeset/*.md`) is included if this changes a package's behavior or public API (see `docs/CONTRIBUTING.md`)
-- [ ] `.claude/status.md` updated if this changes a package's working/in-progress/planned status
-- [ ] `.claude/migration.md` updated if this closes or changes a tracked migration gap
+- [ ] `.claude/status.md` updated if this changes what a package does today
+- [ ] `.claude/roadmap.md` item removed if this closes it
 
 ## Test plan
 

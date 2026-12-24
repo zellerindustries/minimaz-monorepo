@@ -2,7 +2,7 @@
 
 An npm-workspace-based rewrite of [`minimaz-cli`](https://github.com/zellerindustries/minimaz-cli) into modular, independently-versioned `@minimaz/*` packages.
 
-> **Status:** in progress, **not yet a replacement** for `minimaz-cli` — that remains the stable, published tool. See [`.claude/status.md`](.claude/status.md) for exactly what's working today versus what's still planned, and [`.claude/migration.md`](.claude/migration.md) for the full command-by-command migration checklist.
+> **Status:** early (`0.x`). `minimaz-cli` is deprecated on npm. See [`.claude/status.md`](.claude/status.md) for what works today and [`.claude/roadmap.md`](.claude/roadmap.md) for what's planned.
 
 ## Packages
 

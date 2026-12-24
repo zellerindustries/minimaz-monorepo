@@ -22,7 +22,7 @@ paths:
 - Repo scripts aren't workspace packages, so `vitest.config.ts` adds a `scripts` project (`scripts/__tests__/*.test.mjs`,
   `wiki-sync.test.mjs`, `bundle.test.mjs`, `verify-packages.test.mjs`); root `npm test` runs it last via `npm run test:scripts`.
 - There is no separate test package (a centralized test-suite package is only a design idea — see
-  `.claude/status.md`).
+  `.claude/roadmap.md`).
 - A package's own `test` script is `vitest run --root ../.. --project <package-name>`. A path filter like
   `packages/css` doesn't work there: Vitest resolves it against the package's own cwd, matches nothing, and
   `passWithNoTests` turns that into a silent pass.
