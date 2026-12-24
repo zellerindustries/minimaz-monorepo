@@ -91,9 +91,9 @@ JS/TS "bundling" (`output.js.bundling: true`) is native-ESM import rewriting via
 `@minimaz/sitekit` declares the `postinstall` script (`node dist/cli/main.js || exit 0`); its `main.ts` is a thin
 `runCli()` passthrough.
 
-Config schemas (docs vs build, both always present and independently defaulted) and the `init`/`docs init`
-"each leaves one section unpopulated" quirk are described in `docs/architecture.md`, "Config system"; check
-`.claude/roadmap.md` before assuming they are unified. Ported `minimaz-cli` code
+Config schemas (docs vs build, both always present and independently defaulted) are described in
+`docs/architecture.md`, "Config system". `init` writes the build section; `docs init` adds the `docs` section to an
+existing config that lacks it. Ported `minimaz-cli` code
 fixes its silent-failure bugs rather than replicating them — read `.claude/status.md`'s "Known bugs found (and
 fixed) while porting" before porting more.
 

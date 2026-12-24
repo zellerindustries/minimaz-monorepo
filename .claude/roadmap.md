@@ -30,15 +30,6 @@ Needs a design before a plan. The requirements are in the issue.
 - [ ] Decide whether a block can carry its own CSS and script.
 - [ ] Write the spec, then the plan.
 
-## Cleanups
-
-No order; each needs a decision first.
-
-- [ ] One config scaffolder for `init` and `docs init`, which today leave the other section unwritten.
-- [ ] `docs` uses `@minimaz/core` instead of raw `node:fs`.
-- [ ] Split the single CI job into parallel jobs.
-- [ ] Share the duplicated input type check, CSS tokenizing and JSON-parse wrapping, or keep them to stay dependency-light.
-
 ## Undecided ideas
 
 Keep or drop.

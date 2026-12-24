@@ -157,7 +157,7 @@ See `.claude/rules/monorepo-architecture.md`.
 
 ## Known limitations and cleanups
 
-Open items, including JS/TS bundling emitting imports that 404, are tracked in [`roadmap.md`](roadmap.md). Some logic is duplicated on purpose to keep packages standalone: the input type check, CSS string/comment tokenizing, and wrapped JSON-parse errors in `@minimaz/core`, `@minimaz/json` and `@minimaz/validate`.
+Open items, including JS/TS bundling emitting imports that 404, are tracked in [`roadmap.md`](roadmap.md). Some logic is duplicated on purpose to keep packages standalone, and stays that way: the input type check, CSS string/comment tokenizing, and wrapped JSON-parse errors in `@minimaz/core`, `@minimaz/json` and `@minimaz/validate`.
 
 ## Keeping this doc honest
 

@@ -42,10 +42,23 @@ describe('docsInit', () => {
         expect(JSON.parse(written)).toEqual(defaultConfig)
     })
 
-    it('leaves an existing config file untouched', async () => {
-        await writeFile(path.join(dir, configFileName), '{"custom":true}')
+    it('adds the docs section to a config without one, keeping the rest', async () => {
+        await writeFile(path.join(dir, configFileName), '{"output":{"dir":"public"}}')
         await docsInit(dir)
         const written = await readFile(path.join(dir, configFileName), 'utf8')
-        expect(JSON.parse(written)).toEqual({ custom: true })
+        expect(JSON.parse(written)).toEqual({ output: { dir: 'public' }, ...defaultConfig })
+    })
+
+    it('leaves a config that already has a docs section untouched', async () => {
+        const original = '{"docs":{"input":{"dir":"notes"}}}'
+        await writeFile(path.join(dir, configFileName), original)
+        await docsInit(dir)
+        expect(await readFile(path.join(dir, configFileName), 'utf8')).toBe(original)
+    })
+
+    it.each(['{ broken', '[]', 'null'])('rejects %s without rewriting it', async (original) => {
+        await writeFile(path.join(dir, configFileName), original)
+        await expect(docsInit(dir)).rejects.toThrow(KnownError)
+        expect(await readFile(path.join(dir, configFileName), 'utf8')).toBe(original)
     })
 })

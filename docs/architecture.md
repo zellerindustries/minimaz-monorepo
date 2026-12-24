@@ -93,10 +93,8 @@ init`/`minimaz docs build`.
   from `minimaz-cli`, consumed by the `build` and `clear` commands.
 
 `minimaz init` writes the chosen template's own config (a build config for the default template, docs-only for the
-`docs` template) and `minimaz docs init` writes a docs-only one; each refuses to run if the file already exists, so
-running both leaves one section unpopulated by either —
-harmless today since `loadConfig` fills in defaults, but see `.claude/roadmap.md`
-before assuming the two are unified.
+`docs` template). `minimaz docs init` creates a docs-only config, or adds the `docs` section to an existing one that
+lacks it; a config that already has that section is left untouched.
 
 `loadConfig` also returns `serve.portDefaulted`, `true` when the file didn't set `serve.port` (omitted, `null` or
 not a number); the `serve` command uses it to decide whether to warn.

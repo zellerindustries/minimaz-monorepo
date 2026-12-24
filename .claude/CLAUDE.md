@@ -77,8 +77,8 @@ npm run version    # changeset version + relock (applied by the release workflow
 npm run release    # build + changeset publish (applied by the release workflow, not run manually)
 ```
 
-`.github/workflows/ci.yml` runs `validate`, `build`, then `test` on every push to `main` and every pull request, from a fresh `npm ci` (one sequential job; splitting it is a
-cleanup in `.claude/roadmap.md`). `.github/workflows/release.yml` runs on every push to
+`.github/workflows/ci.yml` runs on every push to `main` and every pull request, as three parallel jobs, each from a
+fresh `npm ci`: `lint` (with the format check), `typecheck`, and `test` (build, then tests). `.github/workflows/release.yml` runs on every push to
 `main`: `changesets/action` either opens/updates a "Version Packages" PR (from pending `.changeset/*.md` files)
 or, once that PR is merged, publishes the bumped packages to npm. This is the only publish path — don't add a
 separate `npm publish` workflow alongside it. `.github/workflows/wiki.yml` then syncs `docs/` to the GitHub wiki (`scripts/wiki-sync.mjs`) after a Release run. A PR that changes a package's public behavior should include a changeset (`npm run changeset`), not
