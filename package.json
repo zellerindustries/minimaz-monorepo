@@ -6,7 +6,7 @@
     "license": "MIT",
     "author": "Hans Zeller <info@zellerindustries.com>",
     "type": "module",
-    "packageManager": "npm@11.13.0",
+    "packageManager": "npm@11.21.3",
     "engines": {
         "node": ">=24",
         "npm": ">=11"
@@ -89,7 +89,6 @@
         ]
     },
     "allowScripts": {
-        "esbuild@0.28.2": true,
-        "unrs-resolver@1.12.2": true
+        "esbuild@0.28.2": true
     }
 }
