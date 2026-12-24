@@ -8,7 +8,7 @@ toolkits/     @minimaz/sitekit — the published minimaz/mz CLI binary (see belo
 scripts/      repo scripts, not packages: bundle.mjs (the esbuild step of every package's build)
 docs/         CONTRIBUTING.md, SECURITY.md, CODE_OF_CONDUCT.md, architecture.md, getting-started.md — published/
               user-facing
-.claude/      status.md, migration.md, superpowers/specs, superpowers/plans — internal working ledgers/design
+.claude/      status.md, roadmap.md, superpowers/specs, superpowers/plans — internal working ledgers/design
               docs, not published/user-facing
 ```
 
@@ -81,7 +81,7 @@ Several packages (`@minimaz/css`, `@minimaz/js`, `@minimaz/json`) are **delibera
 design docs under `.claude/superpowers/specs/` before adding a dependency to one of them. Do not assume a shared
 helper package exists for every cross-cutting concern (e.g. wrapped JSON-parse error handling is intentionally
 duplicated in `@minimaz/core`, `@minimaz/json`, and `@minimaz/validate` rather than factored out — see the "Known
-cleanup opportunities" section of `.claude/status.md` for why, and check that section before "fixing" duplication).
+limitations and cleanups" section of `.claude/status.md` for why, and check that section before "fixing" duplication).
 
 `@minimaz/cli` has full `minimaz-cli` command-name parity (`site-builder` and `docs-builder` were folded into it).
 JS/TS "bundling" (`output.js.bundling: true`) is native-ESM import rewriting via `@minimaz/bundler`'s
@@ -91,9 +91,9 @@ JS/TS "bundling" (`output.js.bundling: true`) is native-ESM import rewriting via
 `@minimaz/sitekit` declares the `postinstall` script (`node dist/cli/main.js || exit 0`); its `main.ts` is a thin
 `runCli()` passthrough.
 
-Config schemas (docs vs build, both always present and independently defaulted) and the `init`/`docs init`
-"each leaves one section unpopulated" quirk are described in `docs/architecture.md`, "Config system"; check
-`.claude/status.md`'s "Known cleanup opportunities" before assuming they are unified. Ported `minimaz-cli` code
+Config schemas (docs vs build, both always present and independently defaulted) are described in
+`docs/architecture.md`, "Config system". `init` writes the build section; `docs init` adds the `docs` section to an
+existing config that lacks it. Ported `minimaz-cli` code
 fixes its silent-failure bugs rather than replicating them — read `.claude/status.md`'s "Known bugs found (and
 fixed) while porting" before porting more.
 

@@ -12,7 +12,7 @@ toolkits/     @minimaz/sitekit — the published minimaz/mz bin, wrapping @minim
 scripts/      repo scripts, not packages: bundle.mjs (the esbuild step of every package's build) and
               wiki-sync.mjs (syncs docs/ to the GitHub wiki, run by .github/workflows/wiki.yml after Release)
 docs/         this documentation
-.claude/      status.md / migration.md (internal working ledgers) and superpowers/ design specs and plans
+.claude/      status.md / roadmap.md (internal working ledgers) and superpowers/ design specs and plans
 ```
 
 `toolkits/` holds one package today, `@minimaz/sitekit` — a bin-only passthrough that publishes `minimaz`/`mz`
@@ -43,7 +43,7 @@ but were folded into `@minimaz/cli` and retired before `sitekit` took their plac
 under `.claude/superpowers/specs/` before adding a dependency to one of them. Some logic is intentionally
 duplicated rather than factored into a shared helper, to keep those packages standalone (e.g. wrapped
 JSON-parse-error handling appears independently in `@minimaz/core`, `@minimaz/json`, and `@minimaz/validate`) —
-see `.claude/status.md`'s "Known cleanup opportunities" before "fixing" that duplication.
+see `.claude/status.md`'s "Known limitations and cleanups" before "fixing" that duplication.
 
 TypeScript project references (root `tsconfig.json`) declare `packages/*` and `toolkits/sitekit`; build order comes
 from those references, not from `package.json` dependencies directly.
@@ -93,10 +93,8 @@ init`/`minimaz docs build`.
   from `minimaz-cli`, consumed by the `build` and `clear` commands.
 
 `minimaz init` writes the chosen template's own config (a build config for the default template, docs-only for the
-`docs` template) and `minimaz docs init` writes a docs-only one; each refuses to run if the file already exists, so
-running both leaves one section unpopulated by either —
-harmless today since `loadConfig` fills in defaults, but see `.claude/status.md`'s "Known cleanup opportunities"
-before assuming the two are unified.
+`docs` template). `minimaz docs init` creates a docs-only config, or adds the `docs` section to an existing one that
+lacks it; a config that already has that section is left untouched.
 
 `loadConfig` also returns `serve.portDefaulted`, `true` when the file didn't set `serve.port` (omitted, `null` or
 not a number); the `serve` command uses it to decide whether to warn.

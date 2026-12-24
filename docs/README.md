@@ -28,5 +28,5 @@ Each package and toolkit has its own README with install/usage/API detail:
 | [`@minimaz/cli`](../packages/cli)             | Library implementing the `minimaz`/`mz` commands — `help`, `version`, `validate`, `init`, `config`, `template`, `docs`, `clear`, `build`, `serve`. |
 | [`@minimaz/sitekit`](../toolkits/sitekit)     | The published `minimaz`/`mz` binary, wrapping `@minimaz/cli`'s commands.      |
 
-Project status and the `minimaz-cli` migration checklist are internal working ledgers, not published docs — see
-[`.claude/status.md`](../.claude/status.md) and [`.claude/migration.md`](../.claude/migration.md).
+Project status and the roadmap are internal working ledgers, not published docs — see
+[`.claude/status.md`](../.claude/status.md) and [`.claude/roadmap.md`](../.claude/roadmap.md).

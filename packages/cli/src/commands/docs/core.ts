@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import {
     bundleName,
@@ -7,6 +7,7 @@ import {
     loadConfig,
     resolveDocsOutputDirs,
 } from '@minimaz/config'
+import { outputFile } from '@minimaz/core'
 import type { OutputFormat } from '@minimaz/config'
 import { KnownError } from '@minimaz/logger'
 import { mdToHtml, mdToPdf, validateMd } from '@minimaz/markdown'
@@ -62,8 +63,7 @@ async function convertAndWrite(
                 outputDirs[format],
                 `${outputName}${outputExtensions[format]}`,
             )
-            await mkdir(path.dirname(outPath), { recursive: true })
-            await writeFile(outPath, content, 'utf8')
+            await outputFile(outPath, content)
         }),
     )
 }

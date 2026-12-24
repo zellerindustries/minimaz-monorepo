@@ -6,7 +6,7 @@ packages locally. If you just want to consume a published `@minimaz/*` package, 
 
 ## Requirements
 
-- Node.js >= 24 (see `.nvmrc`)
+- Node.js >= 24 (the repo itself is developed on the version in `.nvmrc`)
 - npm >= 11
 
 ## Clone and install
