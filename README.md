@@ -1,8 +1,8 @@
 # Minimaz Monorepo
 
-An npm-workspace-based rewrite of [`minimaz-cli`](https://github.com/zellerindustries/minimaz-cli) into modular, independently-versioned `@minimaz/*` packages.
+A modular rewrite of [`minimaz-cli`](https://github.com/zeller-dev/minimaz-cli) into independently versioned `@minimaz/*` packages.
 
-> **Status:** in progress, **not yet a replacement** for `minimaz-cli` — that remains the stable, published tool. See [`.claude/status.md`](.claude/status.md) for exactly what's working today versus what's still planned, and [`.claude/migration.md`](.claude/migration.md) for the full command-by-command migration checklist.
+> **Status:** [`@minimaz/sitekit`](toolkits/sitekit) replaces `minimaz-cli`, which is deprecated on npm. See [`.claude/status.md`](.claude/status.md) for what works today and what is still planned, and [`.claude/migration.md`](.claude/migration.md) for the full command-by-command migration checklist.
 
 ## Packages
 
