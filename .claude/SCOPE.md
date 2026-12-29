@@ -1,6 +1,6 @@
 # Scope: minimaz-monorepo
 
-`developing-projects/monorepos/minimaz-monorepo` — npm-workspace rewrite of minimaz-cli into modular `@minimaz/*` packages; not yet a replacement for it.
+`developing-projects/monorepos/minimaz-monorepo` — npm-workspace rewrite of minimaz-cli into modular `@minimaz/*` packages; `@minimaz/sitekit` replaces it.
 
 - **In scope:** this project only.
 - **Built with:** Node.js >=24, npm workspaces (`packages/*`, `toolkits/*`), TypeScript, Vitest, ESLint, Prettier, Changesets

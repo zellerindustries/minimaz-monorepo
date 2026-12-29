@@ -5,8 +5,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Repository Overview
 
 `minimaz-monorepo` is an npm-workspace-based rewrite of `minimaz-cli` (retired / not present in this workspace) into
-modular, independently-versioned `@minimaz/*` packages. It is **not yet a replacement** for `minimaz-cli` — that
-remains the stable, published tool. Requires Node.js >=24, npm >=11.
+modular, independently-versioned `@minimaz/*` packages. `@minimaz/sitekit` replaces `minimaz-cli`,
+which is deprecated on npm. Requires Node.js >=24, npm >=11.
 
 **`.claude/status.md`** is the living source of truth for what's actually working vs. in-progress vs. only
 planned, per package — read it before assuming a feature exists. **`.claude/migration.md`** has the detailed

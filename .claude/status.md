@@ -2,12 +2,12 @@
 
 `minimaz-monorepo` is an in-progress, npm-workspace-based rewrite of
 `minimaz-cli` (retired / not present in this workspace) into modular, independently-versioned
-`@minimaz/*` packages. It is **not yet a replacement** for `minimaz-cli` —
-`minimaz-cli` remains the stable, published tool. This document is the
+`@minimaz/*` packages. `@minimaz/sitekit` replaces `minimaz-cli`,
+which is deprecated on npm. This document is the
 single source of truth for what's actually working here today versus what's
 still in progress or only planned, so contributors don't have to guess.
 
-**Release state:** `release/0.3.0` is merged into `develop` and `main` (versions bumped, changelogs written) and tagged per package (e.g. `@minimaz/cli@0.3.0`, `@minimaz/config@0.3.0`); there is no repo-wide `v0.3.0` tag.
+**Release state:** `release/0.6.0` is merged into `develop` and `main`. The latest versions on npm are `@minimaz/cli` 0.5.2 and `@minimaz/sitekit` 0.2.1. Releases are tagged per package (e.g. `@minimaz/cli@0.5.2`, `@minimaz/sitekit@0.2.1`); there is no repo-wide tag.
 
 ## Working today
 
@@ -26,7 +26,7 @@ still in progress or only planned, so contributors don't have to guess.
 | `@minimaz/bundler`                   | Zero-dependency relative-import module graph resolver (`resolveModuleGraph`, `resolveFileImports`) — walks a JS/TS file's `./`/`../` imports, transpiles TypeScript via `@minimaz/ts`, and rewrites specifiers to their resolved `.js` output paths. No `node_modules` resolution, no single-file bundling (output mirrors the input tree; the browser's native ESM loader links modules at runtime). `resolveFileImports` (single file, no graph walk) backs `@minimaz/cli`'s `build` when `output.js.bundling: true`; failures throw `BundlerError`. |
 | `@minimaz/local-server`             | Dependency-free `node:http` static file server (`startLocalServer`) for serving a built site directory during development — path-traversal-guarded static serving, `index.html` fallback, and optional SSE-based live reload (watches the served directory, injects a reload script into HTML responses). Adds config-driven clean URLs, SPA fallback, directory listing, and cache-control/ETag support, all gated behind `minimaz.config.json`'s `serve` section. Wired into `@minimaz/cli` as the `serve` command, which defaults to port 4173 (warns when `serve.port` is unset, errors if the port is occupied). |
 | `@minimaz/cli` (library)             | Exports `runCli()` and all command implementations, including `build` and `clear` — full `minimaz-cli` command-name parity reached. `build` ports `minimaz-cli`'s two-pass discovery/processing pipeline using `@minimaz/css`/`@minimaz/js`/`@minimaz/html`/`@minimaz/ts` instead of `esbuild`; `output.js.bundling: true` rewrites relative imports to emitted `.js` paths via `@minimaz/bundler` (native ES modules, one output file per source file; HTML needs `<script type="module">`). `build` asks `[y/N]` before replacing an existing `output.dir` (refuses when non-interactive; `--overwrite` skips the question). Both `build` and `clear` refuse to delete an `output.dir` that isn't strictly inside `cwd` (real path containment via `@minimaz/core`'s `isPathInside`, not a string-length proxy). `site-builder` and `docs-builder` were folded in as commands and no longer exist as separate binaries. No longer publishes its own `minimaz`/`mz` bin — that's now published by `@minimaz/sitekit`. `init`'s scaffolded config now matches `build`'s actual default (`output.js.bundling: false`), so a fresh `init && build` no longer fails immediately.                  |
-| `@minimaz/sitekit` (toolkit)        | The published `minimaz`/`mz` binary (`toolkits/sitekit`, currently 0.1.2). Bin-only passthrough: its one file, `src/cli/main.ts`, calls `@minimaz/cli`'s `runCli()` with its own `package.json` path, so `minimaz version` reports sitekit's version. Runs `config(false)` on a global `npm postinstall` only to bootstrap `~/.minimaz/`. |
+| `@minimaz/sitekit` (toolkit)        | The published `minimaz`/`mz` binary (`toolkits/sitekit`, currently 0.2.1). Bin-only passthrough: its one file, `src/cli/main.ts`, calls `@minimaz/cli`'s `runCli()` with its own `package.json` path, so `minimaz version` reports sitekit's version. Runs `config(false)` on a global `npm postinstall` only to bootstrap `~/.minimaz/`. |
 | `@minimaz/templates`                | Manages the global `~/.minimaz` directory: settings (`writeSettings`) and template CRUD (`listTemplates`, `saveTemplate`, `deleteTemplate`, `updateTemplateFrom`, `seedDefaults`). Ships the `default` (multi-page starter site: landing, services, legal, contact form, error page, SEO files), `simple` (blank) and `docs` (Markdown) templates.                                                                                                                         |
 
 ## In progress
