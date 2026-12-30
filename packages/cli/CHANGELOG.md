@@ -1,5 +1,15 @@
 # @minimaz/cli
 
+## 0.6.0
+
+### Minor Changes
+
+- [#22](https://github.com/zellerindustries/minimaz-monorepo/pull/22) [`28daf20`](https://github.com/zellerindustries/minimaz-monorepo/commit/28daf20666b7374c0c5b329746506c0b169905e9) Thanks [@zeller-dev](https://github.com/zeller-dev)! - `init` now asks all its questions (npm, git, git provider) before it creates anything, then runs the steps without further prompts. A target directory that already exists is rejected before any question is asked.
+
+### Patch Changes
+
+- [#23](https://github.com/zellerindustries/minimaz-monorepo/pull/23) [`a4cee9c`](https://github.com/zellerindustries/minimaz-monorepo/commit/a4cee9c9245cc547540f4deb9968a025b3cc0e93) Thanks [@zeller-dev](https://github.com/zeller-dev)! - Upgrade `cross-spawn` to 8.0.0, which fixes the Windows command and argument injection advisories that affected 7.0.0–7.1.0 (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f). The package ships its own types, so `@types/cross-spawn` is no longer needed.
+
 ## 0.5.2
 
 ### Patch Changes
